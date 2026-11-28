@@ -6,6 +6,7 @@ import FormRowVertical from "../../ui/FormRowVertical";
 import SpinnerMini from "../../ui/SpinnerMini";
 
 import { useLogin } from "./useLogin";
+// import ButtonText from "../../ui/ButtonText";
 
 function LoginForm() {
   const { login, isLoading } = useLogin();
@@ -55,6 +56,13 @@ function LoginForm() {
           {!isLoading ? "Log in" : <SpinnerMini />}
         </Button>
       </FormRowVertical>
+      {/* Sign up btn */}
+      <Button disabled={isLoading}>
+        {" "}
+        <a href="/signup" className="">
+          {!isLoading ? "Sign Up" : <SpinnerMini />}
+        </a>
+      </Button>
     </Form>
   );
 }
