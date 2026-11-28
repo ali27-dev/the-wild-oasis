@@ -4,7 +4,8 @@ import Form from "../../ui/Form";
 import FormRow from "../../ui/FormRow";
 import Input from "../../ui/Input";
 import { useSignUp } from "./useSignUp";
-
+import SpinnerMini from "../../ui/SpinnerMini";
+import FormRowVertical from "../../ui/FormRowVertical";
 // Email regex: /\S+@\S+\.\S+/
 
 function SignupForm() {
@@ -28,18 +29,20 @@ function SignupForm() {
 
   return (
     <Form onSubmit={handleSubmit(onSubmit)}>
-      <FormRow label="Full name" error={errors?.fullName?.message}>
+      <FormRowVertical label="Full name" error={errors?.fullName?.message}>
         <Input
           type="text"
           id="fullName"
+          placeholder="Full Name"
           disabled={isLoading}
           {...register("fullName", { required: "This field is required" })}
         />
-      </FormRow>
+      </FormRowVertical>
 
-      <FormRow label="Email address" error={errors?.email?.message}>
+      <FormRowVertical label="Email address" error={errors?.email?.message}>
         <Input
           type="email"
+          placeholder="Email"
           id="email"
           {...register("email", {
             required: "This field is required",
@@ -49,14 +52,15 @@ function SignupForm() {
             },
           })}
         />
-      </FormRow>
+      </FormRowVertical>
 
-      <FormRow
+      <FormRowVertical
         label="Password (min 8 characters)"
         error={errors?.password?.message}
       >
         <Input
           type="password"
+          placeholder="Password"
           id="password"
           {...register("password", {
             required: "This field is required",
@@ -66,19 +70,23 @@ function SignupForm() {
             },
           })}
         />
-      </FormRow>
+      </FormRowVertical>
 
-      <FormRow label="Repeat password" error={errors?.passwordConfirm?.message}>
+      <FormRowVertical
+        label="Repeat password"
+        error={errors?.passwordConfirm?.message}
+      >
         <Input
           type="password"
           id="passwordConfirm"
+          placeholder="password Confirm"
           {...register("passwordConfirm", {
             required: "This field is required",
             validate: (value) =>
               value === getValues().password || "Password need to match",
           })}
         />
-      </FormRow>
+      </FormRowVertical>
 
       <FormRow>
         {/* type is an HTML attribute! */}
@@ -90,7 +98,17 @@ function SignupForm() {
         >
           Cancel
         </Button>
-        <Button disabled={isLoading}>Create new user</Button>
+        <Button disabled={isLoading}>
+          <a href="/login" className="">
+            {!isLoading ? "Create User" : <SpinnerMini />}
+          </a>
+        </Button>
+        <Button disabled={isLoading}>
+          {" "}
+          <a href="/login" className="">
+            {!isLoading ? "Log In" : <SpinnerMini />}
+          </a>
+        </Button>
       </FormRow>
     </Form>
   );
